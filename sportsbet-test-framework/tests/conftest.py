@@ -42,7 +42,7 @@ def api_player():
 
 @pytest.fixture
 def player(driver):
-    with step("Create actor 'Player' with ability to BrowseTheWeb and CallAnApi"):
+    with step("Create actor named 'Player' with ability to Browse the web and Call an Api"):
         actor = Actor.named("Player").who_can(
             BrowseTheWeb.using(driver, QA_BASE_URL),
             CallAnApi.at(QA_BASE_URL, {"x-user-id": QA_USER_ID}),

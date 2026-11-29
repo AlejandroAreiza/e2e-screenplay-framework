@@ -22,8 +22,8 @@ class PlaceBet(Performable):
         self.actions.append(Click.on(MatchList.match(self.match_id).odds(selection)))
         return self
 
-    def with_stake(self, stake: float) -> PlaceBet:
-        self.actions.append(Enter.the_value(f"{stake:.2f}").into(BetSlip.STAKE))
+    def with_stake(self, stake: int) -> PlaceBet:
+        self.actions.append(Enter.the_value(f"{stake}").into(BetSlip.STAKE))
         return self
 
     def confirm(self) -> PlaceBet:
