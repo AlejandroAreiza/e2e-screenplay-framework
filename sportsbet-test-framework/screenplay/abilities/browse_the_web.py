@@ -29,6 +29,10 @@ class BrowseTheWeb(Ability):
 
     def open(self, path: str = "/") -> None:
         self.driver.get(f"{self.base_url}{path}")
+        self.wait.until(
+            lambda driver: driver.execute_script("return document.readyState") == "complete",
+            message=f"Page '{path}' did not reach ready state 'complete'",
+        )
 
     def find(self, element: UIElement) -> WebElement:
         return self.wait.until(ec.visibility_of_element_located(element.locator))
